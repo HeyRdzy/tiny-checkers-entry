@@ -67,7 +67,7 @@ def od(p,n,tm,tc,s,K):
  return sorted(Y,key=lambda z:-z[0])
 def sc(B,W,K,s,q,g,d,a,b,p):
  ST[0]+=1
- if ST[0]>=8000:ST[1]=1;return 0
+ if ST[0]>=16000:ST[1]=1;return 0
  if q>=40:return 0
  n=gn(B,W,K,s,p)
  if n==0:return -100000+p
