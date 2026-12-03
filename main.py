@@ -1,5 +1,5 @@
 import json,os,sys,urllib.request as u
-E=os.environ.get("MAKEFUN_ENV_URL")or sys.exit(1)
+E=os.getenv("MAKEFUN_ENV_URL")or sys.exit(1)
 S=[-1]*128
 for q in range(32):
  r=q>>2;f=(q&3)*2+(r&1)
@@ -9,7 +9,7 @@ for q in range(32):
 J=[S[S[i]*4+i%4]if S[i]>=0 else-1 for i in range(128)]
 P=[ord(c)-48 for c in"/848000/155247736::7;>>:?@@@000/"]
 Q=[ord(c)-48 for c in"*03-063-06936<9339<63960-360-30*"]
-C=(0xF0000000,15);TT={};KL=[0]*256;HI=[0]*2048;MV=[[]for _ in range(128)];CP=[[]for _ in range(128)];ST=[0,0]
+C=(0xF0000000,15);TT={};KL=[0]*256;HI=[0]*2048;MV=[[]for _ in range(128)];CP=[x[:]for x in MV];ST=[0,0]
 def gj(a,q,k,f,l,o,t,T,c,M,D):
  n=0
  for d in range(f,l+1):
@@ -31,7 +31,7 @@ def gn(B,W,K,s,p):
   b=m&-m;q=b.bit_length()-1;m^=b;k=K>>q&1
   for d in range(0 if k else f,4 if k else f+2):
    y=S[q*4+d]
-   if y>=0 and not o>>y&1:M.append(q|y<<5|1024*(not k and c>>y&1));D.append(0)
+   if y>=0 and not o>>y&1:M.append(q|y<<5|1024*(1-k)*(c>>y&1));D.append(0)
  return len(M)
 def ev(B,W,K,s):
  a=0;p=0;m=B
@@ -64,7 +64,7 @@ def od(p,n,tm,tc,s,K):
   elif m==KL[p*2+1]:v=299
   else:v=min(HI[s*1024+(m&1023)],298)
   Y.append((v,m,c))
- return sorted(Y,reverse=True)
+ return sorted(Y,key=lambda z:-z[0])
 def sc(B,W,K,s,q,g,d,a,b,p):
  ST[0]+=1
  if ST[0]>=8000:ST[1]=1;return 0
@@ -110,7 +110,7 @@ def rt(B,W,K,s,q,g,L):
    V.append((v,m,c,x))
    if v>A:A=v
   if ST[1]:break
-  V.sort(reverse=True);O=[(m,c,x)for v,m,c,x in V];b=O[0]
+  V.sort(key=lambda z:-z[0]);O=[(m,c,x)for v,m,c,x in V];b=O[0]
   if V[0][0]>=99900:break
  return b[2]
 def ps(o):
